@@ -1,9 +1,9 @@
 import { SUBJECTS, isoDay, letter } from './school.js';
 
 /**
- * Fernhill API adapter.
+ * VidyaSetu API adapter.
  *
- * The starter UI talks to a Fernhill-shaped API (`/students`, `/reports/...`).
+ * The starter UI talks to a VidyaSetu-shaped API (`/students`, `/reports/...`).
  * This module answers those calls from our real backend:
  *  - people & classes come from the real database (`/api/school/roster`,
  *    `/api/auth/*`, `/api/users`, `/api/classes`) — creating, editing and
@@ -68,8 +68,8 @@ const mapSubject = (s) => {
   return { Mathematics: 'Maths', 'Computer Science': 'Science' }[s] || s;
 };
 
-// ---------- localStorage overlay for editable Fernhill data ----------
-const LS_KEY = 'fernhill-v1';
+// ---------- localStorage overlay for editable VidyaSetu data ----------
+const LS_KEY = 'vidyasetu-v1';
 const blankOverlay = () => ({
   attendance: {}, seats: {}, reports: {}, marks: {}, handins: {},
   assignmentsExtra: [], deletedAssignments: [], noticesExtra: [], deletedNotices: [],
@@ -387,7 +387,7 @@ function baseNotices(roster, me) {
   const class6A = roster.classes.find((c) => c.name === '6A') || roster.classes[0];
   const now = new Date().toISOString();
   const list = [
-    { id: 'notice|welcome', title: 'Welcome to Fernhill this term', body: 'Doors open at 8:30 in the main hall. Choir and orchestra students should arrive by 8:00.', audience: 'everyone', author: author(principal, 'admin'), at: now, mine: String(principal?.id) === String(me?.id) },
+    { id: 'notice|welcome', title: 'Welcome to VidyaSetu this term', body: 'Doors open at 8:30 in the main hall. Choir and orchestra students should arrive by 8:00.', audience: 'everyone', author: author(principal, 'admin'), at: now, mine: String(principal?.id) === String(me?.id) },
     { id: 'notice|calc', title: 'Bring a calculator tomorrow', body: 'We start with the graphs you drew this week. The school can lend you one if you need it.', audience: 'class', class: { _id: class8B.id, name: class8B.name }, author: author(maths, 'teacher'), at: now, mine: String(maths?.id) === String(me?.id) },
     { id: 'notice|staff', title: 'Staff briefing, Friday 8:00', body: 'Report-card approvals and the spring timetable meeting in the staff room.', audience: 'teachers', author: author(principal, 'admin'), at: now, mine: String(principal?.id) === String(me?.id) },
     { id: 'notice|6a', title: '6A library morning moved to Thursday', body: 'Bring your reading books; we will still meet in Room 11 first.', audience: 'class', class: { _id: class6A.id, name: class6A.name }, author: author(principal, 'admin'), at: now, mine: String(principal?.id) === String(me?.id) },
@@ -550,7 +550,7 @@ async function fetchMe() {
   return mapMe(data.user);
 }
 
-// ---------- the Fernhill API ----------
+// ---------- the VidyaSetu API ----------
 export const api = {
   get: async (path) => {
     const [pathname, queryStr] = path.split('?');

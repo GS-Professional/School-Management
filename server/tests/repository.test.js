@@ -16,7 +16,7 @@ async function seededRepo() {
   return repo;
 }
 
-test('seed creates principal, subject teachers, students and Fernhill classes', async () => {
+test('seed creates principal, subject teachers, students and VidyaSetu classes', async () => {
   const repo = await seededRepo();
   const users = await repo.listUsers();
   assert.equal(users.length, 104); // 1 principal + 7 teachers + 96 students

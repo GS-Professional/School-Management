@@ -32,10 +32,10 @@ export default function Login() {
   return (
     <main className="grid min-h-dvh p-4 lg:grid-cols-[minmax(420px,0.8fr)_1fr]">
       <div className="flex flex-col px-[clamp(20px,5vw,88px)] py-8">
-        <div className="flex items-center gap-3"><Crest /><p className="font-display text-xl font-semibold tracking-tight">Fernhill School</p><ThemeButton className="ml-auto" /></div>
+        <div className="flex items-center gap-3"><Crest /><p className="font-display text-xl font-semibold tracking-tight">VidyaSetu School</p><ThemeButton className="ml-auto" /></div>
         <form onSubmit={submit} className="my-auto w-full max-w-[400px] py-10">
           <h1 className="font-display text-[44px] leading-[1.05] font-semibold tracking-[-0.025em]">Good to see you&nbsp;again</h1>
-          <p className="mt-3 mb-9 text-lg text-mute">Sign in with your school email.</p>
+          <p className="mt-3 mb-9 text-lg text-mute">Sign in with your school email or roll number.</p>
           <div className="grid gap-5">
             <Field label="Email or roll number"><Input type="text" autoComplete="username" required value={form.email} onChange={set('email')} placeholder="you@school.edu or STU-1001" /></Field>
             <Field label="Password"><Input type="password" autoComplete="current-password" required value={form.password} onChange={set('password')} placeholder="Your password" /></Field>

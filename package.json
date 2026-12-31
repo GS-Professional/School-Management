@@ -2,7 +2,7 @@
   "name": "ai-school-management-system",
   "version": "1.0.0",
   "private": true,
-  "description": "Fernhill \u2014 Full-Stack AI School Management System (MERN + Socket.IO + Gemini-style AI reports)",
+  "description": "VidyaSetu \u2014 Full-Stack AI School Management System (MERN + Socket.IO + Gemini-style AI reports)",
   "scripts": {
     "install:all": "npm --prefix server install && npm --prefix client install",
     "dev": "concurrently -n API,WEB -c cyan,magenta \"npm --prefix server start\" \"npm --prefix client run dev\"",

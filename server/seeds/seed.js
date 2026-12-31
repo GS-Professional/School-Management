@@ -60,7 +60,7 @@ async function seedDatabase(repo, { force = false } = {}) {
       ...data,
     });
 
-  // Fernhill classes: name, grade and room (room lives in the description; the API surfaces it).
+  // VidyaSetu classes: name, grade and room (room lives in the description; the API surfaces it).
   const classSpecs = [
     { name: '6A', grade: 'Grade 6', room: 'Room 11' },
     { name: '6B', grade: 'Grade 6', room: 'Room 8' },
@@ -90,7 +90,7 @@ async function seedDatabase(repo, { force = false } = {}) {
     subject: 'Administration',
   });
 
-  // One teacher per Fernhill subject; four of them are homeroom teachers.
+  // One teacher per VidyaSetu subject; four of them are homeroom teachers.
   const teacherSpecs = [
     { name: 'Priya Sharma', email: 'teacher@school.edu', rollNumber: 'TCH-101', subject: 'Maths', homeroom: '8B' },
     { name: 'Rohan Verma', email: 'rohan@school.edu', rollNumber: 'TCH-102', subject: 'Science', homeroom: '6A' },
@@ -115,7 +115,7 @@ async function seedDatabase(repo, { force = false } = {}) {
   }
   const mathsTeacher = teachers[0];
 
-  // 24 students per class (96 total, like the Fernhill seating plan). Diya anchors 8B.
+  // 24 students per class (96 total, like the VidyaSetu seating plan). Diya anchors 8B.
   const named = [
     ['Diya Patel', 'student@school.edu', 'STU-1001', '8B'],
     ['Kabir Singh', 'kabir@school.edu', 'STU-1002', '8B'],
@@ -146,8 +146,8 @@ async function seedDatabase(repo, { force = false } = {}) {
   const diya = students[0];
 
   await repo.createImage({
-    title: 'Welcome to Fernhill',
-    url: svgDataUrl('Fernhill School', 'Every student, lesson and mark in one place', ['#312e81', '#6366f1']),
+    title: 'Welcome to VidyaSetu',
+    url: svgDataUrl('VidyaSetu School', 'Every student, lesson and mark in one place', ['#312e81', '#6366f1']),
     category: 'hero',
     description: 'Main-site login hero banner',
     uploadedBy: admin.id,

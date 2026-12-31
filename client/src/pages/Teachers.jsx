@@ -45,7 +45,7 @@ function TeacherForm({ teacher, onClose }) {
     <Drawer title={teacher ? 'Edit teacher' : 'Add a teacher'} onClose={onClose}>
       <form className="grid gap-5" onSubmit={(e) => { e.preventDefault(); save.mutate(e.currentTarget); }}>
         <Field label="Full name"><Input name="name" required minLength={2} maxLength={80} defaultValue={teacher?.name} /></Field>
-        <Field label="School email"><Input name="email" type="email" required defaultValue={teacher?.email} placeholder="name@fernhill.test" /></Field>
+        <Field label="School email"><Input name="email" type="email" required defaultValue={teacher?.email} placeholder="name@vidyasetu.test" /></Field>
         <Field label="Subject"><Select name="subject" defaultValue={teacher?.subject}>{Object.keys(SUBJECTS).map((s) => <option key={s}>{s}</option>)}</Select></Field>
         <Button type="submit" kind="ink" className="h-11" disabled={save.isPending}>{teacher ? 'Save changes' : 'Add teacher'}</Button>
         {teacher && <Button kind="danger" onClick={() => window.confirm(`Remove ${teacher.name}?`) && remove.mutate()}>Remove teacher</Button>}

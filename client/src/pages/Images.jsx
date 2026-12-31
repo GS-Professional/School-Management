@@ -11,7 +11,7 @@ export default function Images() {
   const [editing, setEditing] = useState(null);
   return (
     <>
-      <PageTitle title="Site images" sub="The pictures visitors see on the Fernhill sign-in page.">
+      <PageTitle title="Site images" sub="The pictures visitors see on the VidyaSetu sign-in page.">
         <Button kind="ink" onClick={() => { setEditing(null); setOpen(true); }}><ImagePlus className="size-[18px]" />Add image</Button>
       </PageTitle>
       <Load query={query}>

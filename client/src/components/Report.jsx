@@ -20,7 +20,7 @@ export default function Report({ data, comment, writing, active, onActive, child
           <h2 className="mt-1 font-display text-[38px] leading-[1.05] font-semibold tracking-[-0.02em]">{student.name}</h2>
           <p className="mt-1.5 text-mute">Class {student.class.name}</p>
         </div>
-        <div className="text-right"><span className="inline-block"><Crest size={46} /></span><p className="mt-1.5 font-display font-semibold">Fernhill School</p></div>
+        <div className="text-right"><span className="inline-block"><Crest size={46} /></span><p className="mt-1.5 font-display font-semibold">VidyaSetu School</p></div>
       </header>
 
       <div className="mt-5 grid gap-0.5">

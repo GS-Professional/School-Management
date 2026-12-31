@@ -19,7 +19,7 @@ function slim(u) {
 
 /**
  * GET /api/school/roster
- * The Fernhill UI needs a class directory to render its pages. Scope by role:
+ * The VidyaSetu UI needs a class directory to render its pages. Scope by role:
  * admin/principal + teachers get the whole directory; students only get
  * themselves, their teachers and their classmates.
  */

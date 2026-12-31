@@ -74,7 +74,7 @@ function TopBar({ me }) {
   const { data: notices = [] } = useQuery({ queryKey: ['notices'], queryFn: () => api.get('/notices') });
   return (
     <header className="flex h-[74px] items-center gap-3 print:hidden">
-      <p className="mr-auto font-display text-lg font-semibold tracking-tight whitespace-nowrap">Fernhill School<span className="ml-3 font-sans text-[15px] font-normal tracking-normal text-mute max-lg:hidden">{new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}, {clock(now)}</span></p>
+      <p className="mr-auto font-display text-lg font-semibold tracking-tight whitespace-nowrap">VidyaSetu School<span className="ml-3 font-sans text-[15px] font-normal tracking-normal text-mute max-lg:hidden">{new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}, {clock(now)}</span></p>
       {me.role !== 'student' && <Finder />}
       <ThemeButton className="bg-sheet max-sm:hidden" />
       <Link to="/notices" aria-label={`Notices, ${notices.length}`} className="relative grid size-10 place-items-center rounded-full bg-sheet text-mute transition hover:text-ink"><Bell className="size-[18px]" />{notices.length > 0 && <i className="absolute -top-0.5 -right-0.5 grid size-[18px] place-items-center rounded-full bg-red text-[11px] font-semibold text-white not-italic">{notices.length}</i>}</Link>

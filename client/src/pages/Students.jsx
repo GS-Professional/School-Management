@@ -72,7 +72,7 @@ export function StudentForm({ student, classes, onClose }) {
     <Drawer title={student ? 'Edit student' : 'Add a student'} onClose={onClose}>
       <form className="grid gap-5" onSubmit={(e) => { e.preventDefault(); save.mutate(e.currentTarget); }}>
         <Field label="Full name"><Input name="name" required minLength={2} maxLength={80} defaultValue={student?.name} /></Field>
-        <Field label="School email"><Input name="email" type="email" required defaultValue={student?.email} placeholder="name@fernhill.test" /></Field>
+        <Field label="School email"><Input name="email" type="email" required defaultValue={student?.email} placeholder="name@vidyasetu.test" /></Field>
         <Field label="Class" hint="They get the first free seat."><Select name="class" defaultValue={student?.class?._id}>{classes.map((c) => <option key={c.id} value={c.id} disabled={c.students >= 24 && c.id !== student?.class?._id}>{c.name} ({c.students} of 24)</option>)}</Select></Field>
         <Field label="Parent or guardian"><Input name="guardian" maxLength={80} defaultValue={student?.guardian?.name} /></Field>
         <Field label="Their phone"><Input name="phone" type="tel" maxLength={30} defaultValue={student?.guardian?.phone} placeholder="+1 512 555 0100" /></Field>
