@@ -92,13 +92,18 @@ router.get('/contacts', requireAuth, async (req, res, next) => {
         online: isOnline(c.id),
         roomId: privateRoomId(user.id, c.id),
       })),
-      groups: user.role === 'admin'
+      groups: (user.role === 'admin'
         ? classes
         : classes.filter((c) =>
             user.role === 'teacher'
               ? String(c.teacherId) === String(user.id) || (user.classId && String(c.id) === String(user.classId))
               : user.classId && String(c.id) === String(user.classId)
-          ),
+          )
+      ).map((c) => ({
+        ...c,
+        teacherName: users.find((u) => String(u.id) === String(c.teacherId))?.name || '',
+        studentCount: users.filter((u) => u.role === 'student' && String(u.classId) === String(c.id)).length,
+      })),
     });
   } catch (err) {
     return next(err);

@@ -1,165 +1,88 @@
-# ScholarOS — Full-Stack AI School Management System
+# Fernhill — Full-Stack AI School Management System
 
-A complete MERN-stack school management system with role-based dashboards for **admins, teachers and students**, real-time private & class-group chat (Socket.IO), session authentication (`express-session`), and an **AI Homework Helper** for students.
+A complete MERN school management system with three role dashboards — **Principal, Teacher and Student** — built to match the *"Build a Full-Stack AI School Management System"* video by **Time To Program**: attendance on a real seating plan, a timetable that refuses clashes, assignments you set/hand in/mark, and **AI report-card comments streamed sentence-by-sentence, each sentence linked to the mark behind it**.
 
-Built for a resume/portfolio: clean folder structure, dual MongoDB / zero-config demo persistence, automated tests, and production single-port serving.
+The modern Fernhill UI (React + Vite + Tailwind) is based on the creator's free starter code from the video description — github.com/time-to-program/ai-school-management-ui-boilerplate-code — wired here to a real Express backend (sessions, Socket.IO chat, MongoDB-or-demo persistence, OpenAI homework helper).
 
----
+> Look & motion: floating rounded app shell, slim dark icon sidebar, colourful bento dashboards, drawn portraits, staggered card entrances (`rise`), page transitions on every route change, drawer/modal springs, hover lifts and a dark mode — exactly like the demo in the video.
 
-## Features
+## Features by role
 
-### 🔐 Authentication & roles
-- Session-based login with `express-session` (httpOnly cookie, regenerated on login)
-- **Email _or_ roll-number sign-in** — type a roll number (e.g. `STU-1001`) and the login page auto-fetches the student's name, class and role before you even enter the password
-- Passwords hashed with `bcryptjs`; roles (`admin` / `teacher` / `student`) are always loaded from the database, never trusted from the client
-- Role-protected React routes: `/login`, `/admin`, `/teacher`, `/student`
+### 👑 Principal (admin)
+- **Today dashboard**: who's in school/late/absent right now, today's lessons for every class with a live "now" line, attention list (students someone should talk to — computed from real absence/missing/drop rules), subject averages, term attendance chart, calendar
+- **Students & Teachers**: directory with search/filters, add/edit/remove (real backend writes, temp-danger shows the new password once)
+- **Timetable**: all classes × periods; add a lesson and the app refuses double-booked classes, teachers or rooms
+- **Attendance & Reports**: open any class's seating plan or report cards
+- **Notices** for everyone/teachers/a class, **Messages** (chat), **Site images** for the login page
 
-### 👑 Admin site (`/admin`)
-- **User monitoring** — see everyone, who's online right now, last-active dates; sign a user out remotely ("kick") or delete accounts
-- **User management** — add / edit / delete students & teachers, assign classes, roll numbers, subjects, phone
-- **Class management** — create classes (Class 1, Class 2, …), assign a class teacher; every class automatically gets its own group-chat room
-- **Image management** — control the hero/gallery images shown on the main-site login page (URL or file upload, max 2 MB)
-- Live stats: students, teachers, classes, messages, online users
+### 👩‍🏫 Teacher
+- **Today**: next/current lesson hero, classes with faces + averages, attention list for your homeroom
+- **Attendance seating plan**: tap a desk — present → late → absent; "mark everyone present" in one tap; change seats by dragging between desks; saved per day/class
+- **Assignments**: set work, see handed-in rings, open a submission list, type a mark + feedback and Enter through the class while averages update
+- **Report cards**: every mark already there with sparklines; **Write with AI** streams a comment live (Warm/Direct/Short tones) where hovering a sentence lights up the mark it came from; edit by hand, then **Approve** to sign it — nothing goes home before approval
+- **Students, Notices, Messages**
 
-### 💬 Real-time chat (Socket.IO)
-- **Private 1-to-1 chat**: student ↔ their assigned teacher, classmates, teachers ↔ teachers, admin ↔ anyone (enforced server-side)
-- **Class group chat**: one room per class for announcements and discussion
-- Presence (online dots), typing indicators, toast notifications, full message history persisted in the database
-- Messages: `{ sender, receiver (private only), roomId, message, isGroup, timestamp }`
+### 🎒 Student
+- **My week**: lesson you're in right now, attendance ring, subjects flower chart, timetable, calendar
+- **Assignments**: see what's due, open one, write your answer, hand it in; marked work comes back with score + feedback
+- **Report card**: view/print (PDF) once your teacher approves it
+- **AI Homework Helper**: ask any question (OpenAI when `OPENAI_API_KEY` is set, built-in offline tutor otherwise — it genuinely solves equations step by step)
+- **Messages** with your teacher, classmates and your class group
 
-### 🤖 AI Homework Helper (students)
-- `POST /api/ai` — ask any homework question, get step-by-step guidance
-- Uses **OpenAI** (`gpt-4o-mini`) when `OPENAI_API_KEY` is set; otherwise a built-in offline tutor solves arithmetic & linear equations and gives structured study guides
-- Per-student question history, one-click clear, suggested prompts
+### 🔐 Auth & extras
+- Session login (`express-session`, httpOnly cookie) by **email or roll number**
+- Real-time private + class-group chat (Socket.IO) with presence, typing indicators and persisted history; permissions enforced server-side
+- Roles always loaded from the database; students only ever see their own roster/report
+- Dual persistence: **MongoDB/Mongoose** when `MONGODB_URI` is set, zero-config local JSON demo store otherwise (`GET /api/health` shows the mode)
 
-### 🎓 Teacher & student dashboards
-- Teachers: class overview, student list, private + group chat
-- Students: class info, chat with teacher/classmates, AI Homework Helper
+## Demo accounts — password `Demo@123`
+| Role | Email | Roll number | Lands in |
+|---|---|---|---|
+| Principal | `admin@school.edu` | `ADM-001` | Today dashboard |
+| Teacher (Maths) | `teacher@school.edu` | `TCH-101` | 8B homeroom |
+| Student | `student@school.edu` | `STU-1001` | Class 8B |
 
----
-
-## Tech stack
-
-| Layer | Technology |
-|---|---|
-| Frontend | React 18, React Router 6, Bootstrap 5, Lucide icons, socket.io-client |
-| Backend | Node.js, Express 4, Socket.IO 4, express-session, connect-mongo |
-| Database | MongoDB + Mongoose models — or zero-config local JSON store (demo mode) |
-| AI | OpenAI API (optional) with offline fallback tutor |
-| Security | bcryptjs password hashing, helmet, CORS, server-side role checks |
-
----
+School data: classes **6A, 6B, 7A, 8B** · 24 students each (96) · 7 subject teachers. Tap a demo chip on the sign-in page to auto-fill.
 
 ## Quick start
-
-### Prerequisites
-- Node.js 18+ (tested on Node 22)
-- (Optional) a MongoDB instance — the app runs fine without one in demo mode
-
-### 1. Install everything
 ```bash
-npm run install:all
+npm run install:all        # root + server + client
+npm run dev                # API :5000 + Vite UI :5174 ( /api + websockets proxied )
+# — or production, one port:
+npm run build && npm start # Express serves the built UI + API on :5000
+npm run seed -- --force    # wipe & reseed demo data (server stopped)
+npm test                   # backend test suites (node:test)
 ```
+Optional `server/.env` (see `server/.env.example`): `MONGODB_URI` for MongoDB, `OPENAI_API_KEY` for live AI answers, `SESSION_SECRET`, `PORT`.
 
-### 2. (Optional) configure environment
-```bash
-cp server/.env.example server/.env
-cp client/.env.example client/.env
-```
-Demo mode works with an empty `.env`. To use MongoDB, set `MONGODB_URI` in `server/.env`.
-
-### 3. Run in development
-```bash
-npm run dev          # API on :5000 + React dev server on :3000 (API proxied)
-```
-
-### 4. — or run the production build (single port)
-```bash
-npm run build        # builds client/
-npm start            # Express serves API + built React app on :5000
-```
-
-### 5. Reseed demo data (optional)
-```bash
-npm run seed         # add demo users if the store is empty
-node server/seeds/seed.js --force   # wipe & reseed (server must be stopped)
-```
-
-### Demo accounts (password: `Demo@123`)
-| Role | Email | Roll number |
-|---|---|---|
-| Admin | `admin@school.edu` | `ADM-001` |
-| Teacher | `teacher@school.edu` | `TCH-101` |
-| Student | `student@school.edu` | `STU-1001` |
-
-On the login page, click a demo-account chip to auto-fill credentials — or just type a roll number to see the auto-fetch feature.
-
----
+## How the UI talks to the backend
+The Fernhill pages call a Fernhill-shaped API (`/students`, `/reports/...`). `client/src/lib/api.js` is the single adapter file (just like the video):
+- **Real backend**: login/session, roster of people & classes (`/api/school/roster`, role-scoped), student/teacher/class create-edit-delete, chat, AI helper, site images
+- **Generated deterministically from the roster**: marks, timetable lessons, assignment submissions and attendance history (same student → same marks every visit), with edits (attendance, seats, marks, comments, notices, lesson bookings incl. clash refusal) persisted in the browser
 
 ## Project structure
-
 ```
-School-Management/
-├── client/                  # React app (Create React App)
-│   ├── public/
-│   └── src/
-│       ├── components/      # Layout, ChatPanel, AiHelper, Avatar
-│       ├── contexts/        # AuthContext, SocketContext
-│       ├── pages/           # Login, AdminDashboard, TeacherDashboard, StudentDashboard
-│       ├── api.js  config.js  App.js  index.js  styles.css
-├── server/                  # Express + Socket.IO API
-│   ├── config/db.js         # MongoDB connection (with demo fallback)
-│   ├── middleware/auth.js   # loadUser (DB-authoritative), requireAuth/Role
-│   ├── models/              # Mongoose schemas: User, Class, Message, Image, AiChat
-│   ├── routes/              # auth, users, classes, chat, ai, images, admin
-│   ├── services/            # chat rules (rooms/permissions), AI tutor
-│   ├── seeds/seed.js        # demo data (admin, teachers, students, classes, chats)
-│   ├── state.js             # in-memory presence tracking
-│   ├── store/               # dual repository: mongoAdapter + memoryAdapter
-│   ├── tests/               # node:test suites (AI, repository, chat permissions)
-│   └── server.js            # HTTP + Socket.IO server, session sharing
-├── package.json             # root scripts (install:all, dev, build, seed, test)
-└── README.md
+client/                 Vite + React 19 + Tailwind 4 (Fernhill UI)
+  src/pages/            Today, TeacherToday, Attendance, Assignments, Marks,
+                        Reports, ReportCard, Students, Student, Teachers,
+                        Timetable, Notices, MyWeek, MyWork, Messages,
+                        AiHelper, Images, Login
+  src/components/       Layout (sidebar/topbar), Avatar portraits, Scene,
+                        Report, DayBoard, Calendar, charts, ui primitives
+  src/lib/api.js        Fernhill API adapter (real backend ↔ UI shapes)
+  src/lib/school.js     subjects, periods, dates, grades
+server/                 Express 4 + Socket.IO API
+  models/               Mongoose: User, Class, Message, Image, AiChat
+  routes/               auth, roster, users, classes, chat, ai, images, admin
+  services/             chat permissions/rooms, AI tutor (OpenAI + fallback)
+  seeds/seed.js         Fernhill demo school (104 users)
+  store/                repository: MongoDB adapter ⇄ local JSON adapter
+  tests/                AI tutor, seed/repository, chat permissions
 ```
-
-## How persistence works
-- **With `MONGODB_URI`** → Mongoose models (`server/models/`) + `connect-mongo` session store.
-- **Without it** → a JSON-file adapter (`server/.data/store.json`, git-ignored) with the *identical* repository API, so the whole project runs with zero setup. `GET /api/health` reports which mode is active (`"store": "mongodb" | "memory"`).
-
-## API overview
-| Method & path | Who | Purpose |
-|---|---|---|
-| `POST /api/auth/login` | public | Login by email or roll number |
-| `GET /api/auth/lookup?rollNumber=` | public | Auto-fetch user details for the login page |
-| `GET /api/auth/me` | session | Current user + store/AI status |
-| `GET/POST/PUT/DELETE /api/users` | admin | User CRUD |
-| `GET/POST/PUT/DELETE /api/classes` | admin writes | Class CRUD |
-| `GET /api/chat/contacts`, `GET/POST /api/chat/messages` | member | Contacts & history |
-| `POST /api/ai`, `GET/DELETE /api/ai/history` | student | AI Homework Helper |
-| `GET /api/admin/active-users`, `POST /api/admin/users/:id/kick`, `GET /api/admin/stats` | admin | Monitoring |
-| `GET/POST/PUT/DELETE /api/images` | public read, admin write | Main-site images |
-| Socket.IO `private:message`, `group:message`, `typing` | session | Real-time chat |
-
-## Tests
-```bash
-npm test     # 9 tests: AI tutor, repository/seed, chat permissions
-```
-
-## Environment variables (`server/.env`)
-| Variable | Default | Purpose |
-|---|---|---|
-| `PORT` | `5000` | API port |
-| `SESSION_SECRET` | dev secret | **Change in production** |
-| `DEMO_PASSWORD` | `Demo@123` | Password for seeded demo accounts |
-| `MONGODB_URI` | *(empty = demo mode)* | MongoDB connection string |
-| `OPENAI_API_KEY` | *(empty = offline tutor)* | Enables live AI answers |
-| `OPENAI_MODEL` | `gpt-4o-mini` | OpenAI model |
-| `COOKIE_SECURE` | `false` | Set `true` behind HTTPS |
-| `CLIENT_URL` | *(any origin)* | Allowed CORS origin(s), comma-separated |
 
 ## Resume talking points
-- Full-stack MERN ownership: auth, RBAC, real-time systems, AI integration, clean architecture
-- Server-authoritative authorization for chat rooms & admin actions (never trust the client)
-- Dual-persistence repository pattern (MongoDB ⇄ local JSON) with one shared API
-- Graceful AI degradation: OpenAI when available, deterministic offline tutor otherwise
-- Tested core logic (chat permissions, AI solver, repository) with `node:test`
+- End-to-end MERN ownership: auth/RBAC, relational-ish domain modelling (timetable clash rules, seating-plan attendance, report approval workflow), real-time chat, AI streaming UX
+- Server-authoritative authorization everywhere (chat rooms, roster scope, admin actions) — never trust client-supplied roles/ids
+- Dual-persistence repository pattern (MongoDB ⇄ zero-config JSON) with one shared API
+- Graceful AI degradation: live model when keyed, deterministic offline tutor otherwise
+- Polished product UI with motion design (page/card/drawer transitions, dark mode, print styles for report cards)

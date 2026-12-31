@@ -169,6 +169,7 @@ async function createServer() {
     res.json({ status: 'ok', store: repo.mode, online: activeUserIds().length, aiEnabled: Boolean(process.env.OPENAI_API_KEY) });
   });
   app.use('/api/auth', require('./routes/auth').router);
+  app.use('/api/school', require('./routes/roster'));
   app.use('/api/users', require('./routes/users'));
   app.use('/api/classes', require('./routes/classes'));
   app.use('/api/images', require('./routes/images'));
@@ -176,8 +177,10 @@ async function createServer() {
   app.use('/api/ai', require('./routes/ai'));
   app.use('/api/admin', require('./routes/admin'));
 
-  // Serve the built React app when present (single-port production / preview)
-  const buildDir = path.join(__dirname, '..', 'client', 'build');
+  // Serve the built React app when present (single-port production / preview).
+  // Vite outputs to client/dist; the old CRA build folder (client/build) is a fallback.
+  const distDir = path.join(__dirname, '..', 'client', 'dist');
+  const buildDir = fs.existsSync(distDir) ? distDir : path.join(__dirname, '..', 'client', 'build');
   if (fs.existsSync(buildDir)) {
     app.use(express.static(buildDir));
     app.get('*', (req, res, next) => {
