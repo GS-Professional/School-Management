@@ -1,0 +1,19 @@
+{
+  "name": "ai-school-management-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-Stack AI School Management System built with the MERN stack",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "dev": "concurrently -n API,WEB -c cyan,magenta \"npm --prefix server start\" \"npm --prefix client start\"",
+    "dev:server": "npm --prefix server start",
+    "dev:client": "npm --prefix client start",
+    "seed": "npm --prefix server run seed",
+    "test": "npm --prefix server test",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server start"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
